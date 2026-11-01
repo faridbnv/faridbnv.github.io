@@ -64,11 +64,12 @@ test("includes NDA-safe technical imagery", () => {
   assert.match(html, /assets\/work-materials\.jpg/);
 });
 
-test("links to the H2C materials page with a small unlabelled icon", () => {
-  const links = html.match(/<a [^>]*href="\/h2c-materials\/"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+test("links to the Filament Atlas page with a small unlabelled icon", () => {
+  const links = html.match(/<a [^>]*href="\/filament-atlas\/"[^>]*>[\s\S]*?<\/a>/g) ?? [];
   assert.equal(links.length, 2, "header and footer");
   assert.match(links[0], /class="quiet-link"/);
-  assert.match(links[0], /aria-label="H2C materials"/);
+  assert.match(links[0], /aria-label="Filament Atlas"/);
   assert.match(links[0], /<svg\b/);
-  assert.doesNotMatch(links[0].replace(/<svg[\s\S]*<\/svg>/, ""), /H2C materials<|>\s*H2C/);
+  assert.doesNotMatch(links[0].replace(/<svg[\s\S]*<\/svg>/, ""), /Filament Atlas<|>\s*Filament/);
+  assert.doesNotMatch(html, /href="\/h2c-materials\//, "the retired tool's address");
 });
